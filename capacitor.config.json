@@ -1,0 +1,10 @@
+{
+  "appId": "com.pandaworld.sanguo",
+  "appName": "三国小战场",
+  "webDir": "dist",
+  "ios": {
+    "contentInset": "never",
+    "allowsLinkPreview": false,
+    "scrollEnabled": false
+  }
+}

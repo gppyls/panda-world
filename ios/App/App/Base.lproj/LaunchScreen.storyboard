@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.Storyboard.XIB" version="3.0" toolsVersion="17132"
+          targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" launchScreen="YES"
+          useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES" initialViewController="panda-launch">
+    <device id="retina6_12" orientation="landscape" appearance="dark"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="17105"/>
+    </dependencies>
+    <scenes>
+        <scene sceneID="panda-scene">
+            <objects>
+                <viewController id="panda-launch" sceneMemberID="viewController">
+                    <view key="view" contentMode="scaleToFill" id="panda-surface">
+                        <rect key="frame" x="0.0" y="0.0" width="852" height="393"/>
+                        <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" text="正在加载三国小战场…" textAlignment="center" translatesAutoresizingMaskIntoConstraints="NO" id="panda-loading">
+                                <rect key="frame" x="326" y="184" width="200" height="25"/>
+                                <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="20"/>
+                                <color key="textColor" red="0.914" green="0.863" blue="0.753" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                            </label>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="panda-safe"/>
+                        <color key="backgroundColor" red="0.067" green="0.106" blue="0.129" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                        <constraints>
+                            <constraint firstItem="panda-loading" firstAttribute="centerX" secondItem="panda-surface" secondAttribute="centerX" id="panda-loading-x"/>
+                            <constraint firstItem="panda-loading" firstAttribute="centerY" secondItem="panda-surface" secondAttribute="centerY" id="panda-loading-y"/>
+                        </constraints>
+                    </view>
+                </viewController>
+                <placeholder placeholderIdentifier="IBFirstResponder" id="panda-first" sceneMemberID="firstResponder"/>
+            </objects>
+        </scene>
+    </scenes>
+</document>

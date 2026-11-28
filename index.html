@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>三国小战场 · Panda World</title>
+  <style>
+    html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; background: #142229; }
+    body {
+      box-sizing: border-box;
+      padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+      overscroll-behavior: none;
+    }
+    #game-frame { width: 100%; height: 100%; overflow: hidden; }
+    canvas { display: block; touch-action: none; }
+    #game-loading:not([hidden]) {
+      position: fixed;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      background: radial-gradient(ellipse at 50% 70%, #2c4444 0%, #14242b 48%, #0e181e 88%);
+      color: #e9dcc0;
+      font: 600 16px system-ui, sans-serif;
+      text-align: center;
+    }
+    #game-loading strong { display: block; font-size: clamp(24px, 6vh, 40px); letter-spacing: .1em; }
+    #game-loading p { margin: 14px 0 18px; color: #bfcbc3; }
+    #loading-track { height: 3px; width: min(45vw, 240px); margin: 0 auto; overflow: hidden; background: #45605b; }
+    #loading-track::before { content: ''; display: block; width: 42%; height: 100%; background: #d8b575; animation: loading 1.25s ease-in-out infinite alternate; }
+    #loading-retry { margin-top: 18px; padding: 9px 20px; border: 0; border-radius: 5px; background: #d8b575; color: #152228; font: inherit; }
+    @keyframes loading { to { transform: translateX(138%); } }
+    @media (prefers-reduced-motion: reduce) { #loading-track::before { animation: none; } }
+  </style>
+</head>
+<body>
+  <main id="game-frame"><canvas id="game" aria-label="三国小战场，点击城池查看驻军，或进入独立战斗试玩"></canvas></main>
+  <div id="game-loading">
+    <div>
+      <strong>三国小战场</strong>
+      <p id="loading-status" role="status">正在加载战场…</p>
+      <div id="loading-track" aria-hidden="true"></div>
+      <button id="loading-retry" type="button" hidden>重新加载</button>
+    </div>
+  </div>
+  <script>
+    const loading = document.getElementById('game-loading');
+    const retry = document.getElementById('loading-retry');
+    retry.addEventListener('click', () => window.location.reload());
+    window.setTimeout(() => {
+      if (loading.hidden) return;
+      document.getElementById('loading-status').textContent = '加载时间较长';
+      retry.hidden = false;
+    }, 12000);
+  </script>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>

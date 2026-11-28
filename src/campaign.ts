@@ -1,0 +1,147 @@
+export type CityId = keyof typeof places;
+export type Region = '北方' | '中原' | '关陇' | '巴蜀' | '荆襄' | '江东' | '南中' | '岭南';
+type Kind = '城池' | '关隘' | '战场' | '渡口' | '军寨' | '地标';
+type Place = readonly [name: string, x: number, y: number, region: Region, kind: Kind, description: string, chapter: number, mapName?: string];
+
+const places = {
+  julu: ['巨鹿', 761, 293, '北方', '城池', '张角兄弟的故乡，黄巾起义由此写起。', 1],
+  henei: ['河内', 655, 365, '中原', '城池', '王匡以河内太守身份起兵讨董。', 5],
+  qiao: ['谯郡', 876, 557, '中原', '城池', '小说开篇介绍曹操为沛国谯郡人。', 1],
+  shanyang: ['山阳', 936, 460, '中原', '城池', '山阳太守袁遗参加讨董会盟。', 5],
+  jibei: ['济北', 956, 385, '中原', '城池', '济北相鲍信参加讨董会盟。', 5],
+  xiangping: ['襄平', 1100, 76, '北方', '城池', '司马懿围攻辽东，公孙渊败亡。', 106],
+  liucheng: ['柳城', 979, 120, '北方', '城池', '郭嘉献策，曹操取道卢龙口袭乌桓。', 33],
+  beiping: ['北平', 874, 167, '北方', '城池', '小说称公孙瓒为北平太守。', 5],
+  jicheng: ['幽州', 787, 197, '北方', '城池', '以蓟城代表幽州，袁熙、袁尚曾在此避兵。', 33],
+  zhuojun: ['涿郡', 726, 241, '北方', '城池', '刘备故乡，刘关张在此结义。', 1],
+  jinyang: ['并州', 574, 257, '北方', '城池', '以晋阳代表并州，袁绍外甥高干曾据此州。', 33],
+  changshan: ['常山真定', 675, 287, '北方', '城池', '赵云初登场，自报是常山真定人。', 7, '常山'],
+  shangdang: ['上党', 610, 318, '北方', '城池', '上党太守张杨参加讨董会盟。', 5],
+  yijing: ['易京', 791, 259, '北方', '军寨', '公孙瓒筑易京楼、积粮固守，后来被袁绍攻破。', 21],
+  ye: ['邺城', 719, 334, '北方', '城池', '曹操攻取袁氏所据冀州，后在邺郡建铜雀台。', 32],
+  nanpi: ['南皮', 899, 302, '北方', '城池', '袁谭退守南皮，兵败于曹操。', 33],
+  pingyuan: ['平原', 820, 348, '北方', '城池', '刘备曾任平原县令，后从此发兵救北海。', 11],
+  baima: ['白马', 786, 415, '中原', '战场', '关羽于白马解围，斩颜良。', 25],
+  guandu: ['官渡', 745, 456, '中原', '战场', '袁绍与曹操决战之地。', 30],
+  wuchao: ['乌巢', 851, 401, '中原', '战场', '曹操夜袭袁军粮屯。', 30],
+  puyang: ['濮阳', 882, 454, '中原', '城池', '吕布在此与曹操反复争战。', 12],
+  beihai: ['北海', 1043, 372, '中原', '城池', '太史慈突围求援，刘备出兵救孔融。', 11],
+  chenliu: ['陈留', 831, 505, '中原', '城池', '张邈以陈留太守身份参加讨董。', 5],
+  luoyang: ['洛阳', 625, 429, '中原', '城池', '东汉旧都，董卓迁都前焚毁宫室。', 6],
+  hulao: ['虎牢关', 713, 407, '中原', '关隘', '刘关张在关前合战吕布。', 5],
+  sishui: ['汜水关', 672, 461, '中原', '关隘', '小说另列此关，关羽在关前斩华雄。', 5],
+  xuchang: ['许都', 755, 538, '中原', '城池', '曹操迎汉献帝迁都于许，小说亦称许昌。', 14],
+  runan: ['汝南', 801, 593, '中原', '城池', '刘备曾与刘辟在此会合，抵抗曹操。', 31],
+  gucheng: ['古城', 785, 645, '中原', '城池', '张飞据古城，关羽斩蔡阳后兄弟重聚。', 28],
+  xuzhou: ['徐州', 982, 488, '中原', '城池', '陶谦让徐州于刘备。', 12],
+  xiaopei: ['小沛', 922, 511, '中原', '城池', '刘备曾驻小沛，吕布出兵相攻。', 18],
+  xiapi: ['下邳', 1012, 539, '中原', '城池', '曹操围城擒吕布，白门楼故事发生于此。', 19],
+  guangling: ['广陵', 1118, 582, '中原', '城池', '广陵太守张超参加讨董会盟。', 5],
+  wancheng: ['宛城', 642, 541, '荆襄', '城池', '南阳郡治。张绣以宛城为据，曹操在此遭袭。', 16, '南阳'],
+  wuguan: ['武关', 539, 480, '关陇', '关隘', '袁绍议讨董时，曾提出由南阳方向进武关。', 6],
+  bowang: ['博望坡', 693, 581, '荆襄', '战场', '诸葛亮设伏火攻，击退夏侯惇。', 39],
+  xinye: ['新野', 625, 608, '荆襄', '城池', '刘备依刘表时驻守于此。', 35],
+  fancheng: ['樊城', 600, 658, '荆襄', '城池', '关羽攻樊城，借涨水困于禁七军。', 74],
+  xiangyang: ['襄阳', 661, 688, '荆襄', '城池', '荆襄重镇，刘备携民南撤时经过此城。', 41],
+  longzhong: ['隆中', 547, 683, '荆襄', '地标', '刘备三顾草庐，诸葛亮在此分析天下之势。', 38],
+  shangyong: ['上庸', 490, 647, '荆襄', '城池', '孟达、刘封曾据此；关羽败时求援未果。', 76],
+  changban: ['长坂坡', 612, 735, '荆襄', '战场', '赵云在当阳救阿斗，张飞据长坂桥断后。', 42],
+  hanjin: ['汉津口', 732, 738, '荆襄', '渡口', '刘备从长坂败走，在汉津遇关羽援军。', 42],
+  maicheng: ['麦城', 676, 765, '荆襄', '城池', '关羽失荆州后退守此城。', 76],
+  jiangling: ['江陵', 721, 807, '荆襄', '城池', '南郡治所，赤壁后曹仁、周瑜在此争战。', 51],
+  yiling: ['夷陵', 557, 788, '荆襄', '城池', '小说写作彝陵，刘备伐吴时进据此城。', 82],
+  xiaoting: ['猇亭', 609, 817, '荆襄', '战场', '陆逊在猇亭一带火攻蜀军连营。', 84],
+  huarong: ['华容道', 780, 790, '荆襄', '地标', '曹操兵败经此撤退，关羽放其离去。', 50],
+  jiangxia: ['江夏', 842, 726, '荆襄', '城池', '刘备败走汉津后投奔刘琦所在的江夏。', 42],
+  chibi: ['赤壁', 868, 805, '荆襄', '战场', '周瑜用火攻击破曹军，地图取大致方位。', 49],
+  changsha: ['长沙', 779, 890, '荆襄', '城池', '韩玄守长沙，黄忠与关羽交锋。', 53],
+  wuling: ['武陵', 638, 871, '荆襄', '城池', '刘备取荆南四郡，张飞攻金旋。', 52],
+  lingling: ['零陵', 684, 978, '荆襄', '城池', '刘度据零陵，刘备取荆南时攻下此地。', 52],
+  guiyang: ['桂阳', 793, 1001, '荆襄', '城池', '赵云取桂阳，拒绝赵范撮合的婚事。', 52],
+  wuwei: ['西凉', 98, 240, '关陇', '城池', '以武威代表西凉，马腾以西凉太守身份讨董。', 5],
+  anding: ['安定', 304, 319, '关陇', '城池', '诸葛亮首伐时与天水、南安同时易手。', 93],
+  nanan: ['南安', 162, 421, '关陇', '城池', '诸葛亮首伐时智取南安。', 92],
+  tianshui: ['天水', 229, 382, '关陇', '城池', '姜维原为天水守将，后归诸葛亮。', 93],
+  jieting: ['街亭', 281, 426, '关陇', '战场', '马谡失守街亭，蜀军首伐受挫。', 95],
+  chencang: ['陈仓', 358, 392, '关陇', '城池', '郝昭守城，挡住蜀军北伐。', 97],
+  wuzhang: ['五丈原', 397, 452, '关陇', '战场', '诸葛亮最后一次北伐屯军之地。', 104],
+  changan: ['长安', 451, 371, '关陇', '城池', '董卓挟献帝自洛阳迁都于此。', 6],
+  tongguan: ['潼关', 525, 400, '关陇', '关隘', '马超与曹操交锋的关中门户。', 58],
+  xicheng: ['西城', 459, 504, '巴蜀', '城池', '小说空城计发生地，诸葛亮弹琴退司马懿。', 95],
+  hanzhong: ['汉中', 367, 527, '巴蜀', '城池', '刘备夺取汉中后进位汉中王。', 73],
+  dingjun: ['定军山', 305, 549, '巴蜀', '战场', '黄忠在此斩夏侯渊。', 71],
+  yangping: ['阳平关', 277, 497, '巴蜀', '关隘', '曹操入汉中时，张鲁遣张卫等把守。', 67],
+  jiameng: ['葭萌关', 262, 618, '巴蜀', '关隘', '张飞在关前大战马超。', 65],
+  jiange: ['剑阁', 213, 672, '巴蜀', '关隘', '姜维在此阻挡钟会大军。', 116],
+  yinping: ['阴平', 149, 598, '巴蜀', '关隘', '邓艾偷渡阴平，绕过剑阁攻入蜀中。', 117],
+  fu: ['涪城', 201, 738, '巴蜀', '城池', '刘备入蜀时攻取涪关，进驻涪城。', 62],
+  mianzhu: ['绵竹', 161, 776, '巴蜀', '城池', '诸葛瞻阻击邓艾，在绵竹战死。', 117],
+  luocheng: ['雒城', 239, 802, '巴蜀', '城池', '刘备攻雒城，庞统在城外落凤坡中伏。', 63],
+  chengdu: ['成都', 175, 848, '巴蜀', '城池', '刘备入蜀后据成都，后来在此称帝。', 80],
+  bajun: ['巴郡', 359, 824, '巴蜀', '城池', '严颜曾守巴郡，兵败后张飞义释严颜。', 63],
+  baidi: ['白帝城', 462, 779, '巴蜀', '城池', '亦称永安，刘备伐吴兵败后在此托孤。', 85],
+  yuexi: ['越嶲', 129, 965, '南中', '城池', '小说写作越隽，高定以此郡响应孟获。', 87],
+  lushui: ['泸水', 189, 1047, '南中', '渡口', '诸葛亮过泸水再擒孟获，班师时祭江。', 88],
+  yizhou: ['建宁', 230, 1143, '南中', '城池', '汉代益州郡，小说南征篇称建宁，雍闿在此起兵。', 87],
+  yongchang: ['永昌', 112, 1125, '南中', '城池', '南中诸郡响应孟获时，王伉坚守永昌。', 87],
+  shouchun: ['寿春', 927, 602, '江东', '城池', '袁术以寿春为根基，在淮南称帝。', 17],
+  hefei: ['合淝', 957, 660, '江东', '城池', '演义常写合淝，史籍也早已使用合肥。', 53],
+  xiaoyao: ['逍遥津', 1020, 667, '江东', '战场', '张辽突击孙权，孙权跃马过桥脱身。', 67],
+  ruxu: ['濡须口', 1016, 734, '江东', '渡口', '孙权依吕蒙之计在水口筑濡须坞。', 61],
+  jianye: ['秣陵', 1103, 688, '江东', '城池', '孙权后来迁治秣陵，改称建业并筑石头城。', 61],
+  jingkou: ['南徐', 1172, 645, '江东', '城池', '小说称南徐，取京口一带；刘备在此迎娶孙夫人。', 54],
+  wu: ['吴郡', 1223, 737, '江东', '城池', '孙策攻取吴郡，击破严白虎。', 15],
+  kuaiji: ['会稽', 1212, 820, '江东', '城池', '孙策击败王朗，收取会稽。', 15],
+  wan: ['皖城', 977, 789, '江东', '城池', '孙权攻取皖城后，进兵合淝。', 67],
+  chaisang: ['柴桑', 932, 837, '江东', '城池', '鲁肃引诸葛亮往柴桑见孙权，共议抗曹。', 43],
+  yuzhang: ['豫章', 973, 915, '江东', '城池', '孙策平江东，以孙贲为豫章太守。', 29],
+  jiaozhi: ['交趾', 481, 1164, '岭南', '城池', '小说提及交州；地图取士燮曾治理的交趾。', 29],
+  cangwu: ['苍梧', 702, 1097, '岭南', '城池', '刘备退兵时，诸葛亮曾提出投奔苍梧太守。', 42],
+  nanhai: ['南海', 866, 1121, '岭南', '城池', '隆中对提到的南海，地图取汉代南海郡一带。', 38],
+} as const satisfies Record<string, Place>;
+
+export const startCity: CityId = 'xinye';
+const scenario: Partial<Record<CityId, { side: 'blue' | 'red'; role: string; gold: number; food: number; units: string[] }>> = {
+  xinye: { side: 'blue', role: '我方本城', gold: 600, food: 960, units: ['b1', 'b2', 'b3'] },
+  bowang: { side: 'red', role: '首战目标', gold: 240, food: 400, units: ['r1'] },
+  wancheng: { side: 'red', role: '章节目标', gold: 780, food: 1200, units: ['r2', 'r3'] },
+};
+
+export const cityIds = Object.keys(places) as CityId[];
+export function cityInfo(id: CityId) {
+  const [name, x, y, region, kind, description, chapter, mapName = name] = places[id] as Place;
+  return { name, x, y, region, kind, description, chapter, mapName, setup: scenario[id] };
+}
+
+const routes: CityId[][] = [
+  ['ye','julu','yijing'], ['luoyang','henei','ye'], ['henei','shangdang','jinyang','changshan','julu'],
+  ['changshan','zhuojun'], ['beiping','nanpi'], ['pingyuan','jibei'], ['chenliu','qiao','runan'],
+  ['puyang','shanyang','xuzhou'], ['beihai','jibei','shanyang'],
+  ['xiangping','liucheng','beiping','jicheng','zhuojun','yijing','nanpi','pingyuan','ye','jinyang'],
+  ['ye','baima','guandu','chenliu','puyang','wuchao','baima'],
+  ['puyang','beihai','xuzhou','xiaopei','chenliu'],
+  ['xuzhou','xiapi','guangling','jingkou','jianye','wu','kuaiji'],
+  ['chenliu','xuchang','runan','shouchun','hefei','xiaoyao','ruxu','jianye'],
+  ['guandu','hulao','luoyang','tongguan','changan','chencang','jieting','tianshui','nanan'],
+  ['tianshui','anding','wuwei'], ['anding','changan'],
+  ['luoyang','sishui','chenliu'], ['changan','wuguan','wancheng'],
+  ['chencang','wuzhang','hanzhong','dingjun','yangping','jiameng','jiange','fu','mianzhu','luocheng','chengdu','yuexi','lushui','yizhou','jiaozhi','cangwu','nanhai'],
+  ['mianzhu','yinping','yangping'], ['yuexi','yongchang','yizhou'],
+  ['hanzhong','xicheng','shangyong'],
+  ['chengdu','bajun','baidi','yiling','xiaoting','jiangling','huarong','chibi','chaisang','wan','ruxu'],
+  ['chaisang','yuzhang','guiyang','changsha','chibi','jiangxia','xiangyang'],
+  ['xuchang','wancheng','bowang','xinye','fancheng','xiangyang','changban','maicheng','jiangling'],
+  ['changban','yiling','wuling','lingling','guiyang'],
+  ['changban','hanjin','jiangxia'], ['runan','gucheng','xiangyang'],
+  ['lingling','cangwu'],
+  ['xiangyang','longzhong','shangyong','hanzhong'],
+];
+
+export const roads = routes.flatMap(route => route.slice(1).map((to, i) => [route[i], to] as const));
+export function neighboringCities(id: CityId) {
+  return [...new Set(roads.flatMap(([from, to]) => from === id ? [to] : to === id ? [from] : []))];
+}
+
+export const regionCenters: Record<Region, CityId> = {
+  北方: 'ye', 中原: 'xuchang', 关陇: 'changan', 巴蜀: 'chengdu', 荆襄: 'xinye', 江东: 'jianye', 南中: 'yizhou', 岭南: 'cangwu',
+};

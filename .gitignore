@@ -1,0 +1,35 @@
+# JavaScript dependencies, builds, and test output
+node_modules/
+/dist/
+/wechat-dist/
+/work/
+/coverage/
+/playwright-report/
+/test-results/
+*.tsbuildinfo
+*.log
+
+# macOS and Xcode output
+.DS_Store
+DerivedData/
+xcuserdata/
+*.xcuserstate
+*.xcarchive/
+*.ipa
+*.dSYM/
+*.dSYM.zip
+/ios/App/App.xcodeproj/project.xcworkspace/xcshareddata/IDEWorkspaceChecks.plist
+/ios/App/CapApp-SPM/Package.swift
+
+# Local overrides and signing credentials
+.env
+.env.*
+!.env.example
+!.env.*.example
+*.p12
+*.p8
+*.mobileprovision
+*.provisionprofile
+
+# Local duplicate of assets/branding/sanguo-logo-v1.png
+/三国logo.png
